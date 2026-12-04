@@ -1,0 +1,8 @@
+# Python 2.7 Legacy worker dependencies that are validated on this host.
+# This file is separate from the original requirements.txt (which is part of
+# the upstream repository and must stay unmodified). scipy==0.19.1 from the
+# original file does not build here; 1.2.3 is the tested replacement.
+numpy==1.13.3
+scipy==1.2.3
+six==1.17.0
+Theano==0.7.0

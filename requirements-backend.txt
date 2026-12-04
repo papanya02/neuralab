@@ -1,0 +1,12 @@
+# Neural Lab backend (Python 3.12) dependencies.
+# The Python 2.7 Legacy worker dependencies are pinned in
+# requirements-legacy.txt and installed into .runtime/python27 by
+# scripts/setup.ps1.
+fastapi==0.115.12
+starlette==0.46.2
+uvicorn==0.34.0
+pydantic==2.11.3
+
+# Test client and test runner (development only, but small and pinned).
+httpx==0.28.1
+pytest==8.3.5

@@ -1,0 +1,24 @@
+*~
+*.org
+*.pem
+*.pkl
+*.pyc
+.DS_Store
+loc.py
+src/ec2
+
+# Neural Lab runtime and build artifacts
+.venv/
+.runtime/
+.neuralab/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+
+*.tsbuildinfo
