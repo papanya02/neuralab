@@ -128,6 +128,16 @@ For a full training + inspection workflow against a temporary data directory:
 * [`docs/LEGACY_INTEGRATION_MAP.md`](docs/LEGACY_INTEGRATION_MAP.md)
 * [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)
 * [`docs/IMPLEMENTATION_ROADMAP.md`](docs/IMPLEMENTATION_ROADMAP.md)
+* [`docs/DESKTOP_BUILD.md`](docs/DESKTOP_BUILD.md)
+
+## Desktop build
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/build-desktop.ps1 -Zip
+```
+
+Produces `dist\NeuralLab\NeuralLab.exe` and `dist\NeuralLab-win64.zip`. See
+[`docs/DESKTOP_BUILD.md`](docs/DESKTOP_BUILD.md) for details.
 
 ## Important limitations
 

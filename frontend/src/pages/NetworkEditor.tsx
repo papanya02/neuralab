@@ -22,7 +22,7 @@ import {
   KeyValue,
   Loading,
   Notice,
-  PageHeader,
+  PageHero,
 } from "../components/ui";
 
 export function NetworkEditorPage() {
@@ -110,9 +110,13 @@ export function NetworkEditorPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHero
         eyebrow="Network editor"
-        title="Design a Legacy-compatible architecture"
+        title={
+          <>
+            Design a <span className="gradient">Legacy-compatible</span> architecture
+          </>
+        }
         description="The editor computes dimensions and validates them against network.py, network2.py and network3.py. It does not execute neural-network code."
         actions={
           <>

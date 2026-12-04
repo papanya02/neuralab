@@ -7,6 +7,7 @@ import {
   Download,
   ExternalLink,
   Gauge,
+  Github,
   HardDrive,
   RefreshCw,
   ShieldCheck,
@@ -28,6 +29,8 @@ import {
   PageHeader,
   StatusBadge,
 } from "../components/ui";
+
+const PROJECT_URL = "https://github.com/papanya02/neuralab";
 
 const LIMITATIONS = [
   {
@@ -297,6 +300,9 @@ export function SettingsPage() {
                 </div>
                 <div className="hr" />
                 <div className="row wrap" style={{ gap: 6 }}>
+                  <a className="btn btn-sm" href={PROJECT_URL} target="_blank" rel="noreferrer">
+                    <Github size={13} /> GitHub repository
+                  </a>
                   <a className="btn btn-sm" href="/docs" target="_blank" rel="noreferrer">
                     <ExternalLink size={13} /> API docs
                   </a>
@@ -316,6 +322,25 @@ export function SettingsPage() {
               </div>
             </Card>
           </div>
+
+          <Card title="About" subtitle="Project, author and license.">
+            <div className="grid grid-3">
+              <div>
+                <div className="field-label">Repository</div>
+                <a className="mono" href={PROJECT_URL} target="_blank" rel="noreferrer">
+                  papanya02/neuralab
+                </a>
+              </div>
+              <div>
+                <div className="field-label">Author</div>
+                <div className="field-hint">Andrii Tyshkevych</div>
+              </div>
+              <div>
+                <div className="field-label">License</div>
+                <div className="field-hint">MIT</div>
+              </div>
+            </div>
+          </Card>
 
           <Card
             title={
@@ -374,21 +399,25 @@ export function SettingsPage() {
                 <HardDrive size={16} className="cyan" />
                 <div>
                   <div className="field-label">SQLite</div>
-                  <div className="field-hint mono">.neuralab/neuralab.db</div>
+                  <div className="field-hint mono">
+                    {runtime.data_dir ? `${runtime.data_dir}\\neuralab.db` : "—"}
+                  </div>
                 </div>
               </div>
               <div className="row" style={{ gap: 9 }}>
                 <Database size={16} className="blue" />
                 <div>
                   <div className="field-label">Artifacts</div>
-                  <div className="field-hint mono">.neuralab/artifacts/</div>
+                  <div className="field-hint mono">
+                    {runtime.data_dir ? `${runtime.data_dir}\\artifacts` : "—"}
+                  </div>
                 </div>
               </div>
               <div className="row" style={{ gap: 9 }}>
                 <Cpu size={16} className="violet" />
                 <div>
                   <div className="field-label">Legacy runtime</div>
-                  <div className="field-hint mono">.runtime/python27/</div>
+                  <div className="field-hint mono">{runtime.python27 ?? "—"}</div>
                 </div>
               </div>
             </div>

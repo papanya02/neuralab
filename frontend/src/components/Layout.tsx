@@ -5,13 +5,13 @@ import {
   Boxes,
   Cpu,
   Database,
-  FlaskConical,
   Grid3X3,
   History,
   Layers,
   LayoutDashboard,
   Menu,
   Network,
+  Play,
   Settings,
   X,
 } from "lucide-react";
@@ -23,7 +23,7 @@ const NAV = [
     section: "Workspace",
     items: [
       { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
-      { to: "/playground", label: "Playground", icon: FlaskConical },
+      { to: "/playground", label: "Playground", icon: Play },
       { to: "/training", label: "Training", icon: Activity },
     ],
   },
@@ -108,17 +108,9 @@ export function Layout() {
   return (
     <div className="app-shell">
       <aside className={cn("sidebar", open && "open")}>
-        <div className="sidebar-brand">
-          <div className="brand-mark">
-            <Cpu size={18} />
-          </div>
-          <div>
-            <div className="brand-title">Neural Lab</div>
-            <div className="brand-sub">Legacy engine interface</div>
-          </div>
+        <div className="sidebar-mobile-bar">
           <button
             className="btn btn-ghost btn-icon mobile-menu"
-            style={{ marginLeft: "auto" }}
             onClick={() => setOpen(false)}
             aria-label="Close menu"
           >
@@ -169,11 +161,13 @@ export function Layout() {
             <Menu size={17} />
           </button>
           <div className="topbar-crumbs">
-            <span>Neural Lab</span>
-            <span>/</span>
             <span className="current">{crumbFor(location.pathname)}</span>
           </div>
           <div className="topbar-spacer" />
+          <div className="topbar-chip" title="Original algorithms run in an isolated Python 2.7 runtime">
+            <Cpu size={13} />
+            <span>Python 2.7</span>
+          </div>
           <div className="topbar-status">
             <span className={cn("status-dot", runtime.online ? "live" : "error")} />
             {runtime.online ? "ENGINE READY" : "ENGINE OFFLINE"}
@@ -181,6 +175,12 @@ export function Layout() {
         </header>
         <main className="content">
           <Outlet />
+          <footer className="app-footer">
+            Created by{" "}
+            <a href="https://github.com/papanya02" target="_blank" rel="noreferrer">
+              Andrii Tyshkevych
+            </a>
+          </footer>
         </main>
       </div>
     </div>

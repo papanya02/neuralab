@@ -26,7 +26,7 @@ import {
   Loading,
   MetricCard,
   Notice,
-  PageHeader,
+  PageHero,
   StatusBadge,
 } from "../components/ui";
 
@@ -78,9 +78,13 @@ export function TrainingPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHero
         eyebrow="Training"
-        title="Live runs and execution history"
+        title={
+          <>
+            Live runs and <span className="gradient">execution history</span>
+          </>
+        }
         description="Metrics stream from the original implementation through the supervisor. Nothing on this page is simulated or re-computed."
         actions={
           <>

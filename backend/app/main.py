@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import ROOT, ensure_dirs
+from .config import FRONTEND_DIST, LEGACY_SRC, ensure_dirs
 from .db import init_db
 from .legacy_service import LegacyRuntimeError, LegacyServiceError, get_service
 from .routers import architectures, cnn, datasets, experiments, health, models
@@ -78,12 +78,11 @@ def api_root() -> dict:
     return {
         "name": "Neural Lab API",
         "docs": "/docs",
-        "legacy_source": str(ROOT / "src"),
+        "legacy_source": str(LEGACY_SRC),
         "principle": "The original Legacy implementations are the computational source of truth.",
     }
 
 
-FRONTEND_DIST = ROOT / "frontend" / "dist"
 if FRONTEND_DIST.exists():
     assets = FRONTEND_DIST / "assets"
     if assets.exists():

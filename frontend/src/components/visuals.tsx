@@ -245,8 +245,8 @@ const LAYER_COLORS = ["#5eead4", "#60a5fa", "#a78bfa", "#f472b6", "#fbbf24"];
 
 function FeedforwardGraph({ sizes }: { sizes: number[] }) {
   const width = 900;
-  const height = 320;
-  const maxPerLayer = 12;
+  const height = 440;
+  const maxPerLayer = 16;
   const padX = 54;
   const padY = 36;
   const columns = sizes.map((size, layerIndex) => {
@@ -326,7 +326,7 @@ function FeedforwardGraph({ sizes }: { sizes: number[] }) {
 function CnnGraph({ resolved }: { resolved: ResolvedArchitecture }) {
   const layers = resolved.layers || [];
   const width = Math.max(900, layers.length * 190);
-  const height = 300;
+  const height = 380;
   const boxWidth = 140;
   const gap = (width - layers.length * boxWidth) / (layers.length + 1);
   return (

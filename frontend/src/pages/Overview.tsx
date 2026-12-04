@@ -4,19 +4,19 @@ import {
   ArrowRight,
   Boxes,
   CheckCircle2,
-  Cpu,
   Database,
   FlaskConical,
   Grid3X3,
   Layers,
   Network,
+  Play,
   ShieldCheck,
   Sparkles,
   TriangleAlert,
 } from "lucide-react";
 import { api } from "../api/client";
 import { useApi } from "../hooks";
-import { Card, ErrorState, Loading, MetricCard, Notice, StatusBadge } from "../components/ui";
+import { Card, ErrorState, Loading, MetricCard, Notice, PageHero, StatusBadge } from "../components/ui";
 import { Sparkline } from "../components/charts";
 import { int, num, pct, relativeTime } from "../lib/format";
 
@@ -78,46 +78,32 @@ export function OverviewPage() {
 
   return (
     <>
-      <section className="hero">
-        <div className="eyebrow">Interactive laboratory · Legacy engine</div>
-        <h1 className="hero-title">
-          A serious interface for <span className="gradient">Michael Nielsen's</span> neural networks.
-        </h1>
-        <p className="hero-copy">
-          Configure architectures, execute the original Python implementations, watch real
-          training metrics, inspect actual weights and gradients, and follow an image through
-          the original Theano CNN. Neural Lab orchestrates the Legacy engine; it never replaces
-          its algorithms.
-        </p>
-        <div className="hero-actions">
-          <Link to="/playground" className="btn btn-primary">
-            <FlaskConical size={15} />
-            Open Playground
-          </Link>
-          <Link to="/network-editor" className="btn">
-            <Network size={15} />
-            Build an architecture
-          </Link>
-          <Link to="/cnn-explorer" className="btn">
-            <Layers size={15} />
-            Explore a CNN
-          </Link>
-        </div>
-        <div className="hero-meta">
-          <span className="hero-meta-item">
-            <ShieldCheck size={13} /> <strong>Source preserved</strong> in src/
-          </span>
-          <span className="hero-meta-item">
-            <Cpu size={13} /> <strong>Python 2.7</strong> isolated runtime
-          </span>
-          <span className="hero-meta-item">
-            <Activity size={13} /> <strong>SSE</strong> live progress
-          </span>
-          <span className="hero-meta-item">
-            <Database size={13} /> <strong>SQLite</strong> experiment history
-          </span>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Interactive laboratory · Legacy engine"
+        title={
+          <>
+            A serious interface for <span className="gradient">Michael Nielsen's</span> neural
+            networks.
+          </>
+        }
+        description="Configure architectures, execute the original Python implementations, watch real training metrics, inspect actual weights and gradients, and follow an image through the original Theano CNN. Neural Lab orchestrates the Legacy engine; it never replaces its algorithms."
+        actions={
+          <>
+            <Link to="/playground" className="btn btn-primary">
+              <Play size={15} />
+              Open Playground
+            </Link>
+            <Link to="/network-editor" className="btn">
+              <Network size={15} />
+              Build an architecture
+            </Link>
+            <Link to="/cnn-explorer" className="btn">
+              <Layers size={15} />
+              Explore a CNN
+            </Link>
+          </>
+        }
+      />
 
       {status.error && <ErrorState message={status.error} onRetry={status.reload} />}
       {status.data && !status.data.service_available && (

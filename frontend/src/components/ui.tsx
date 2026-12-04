@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
 import {
+  Activity,
   AlertTriangle,
   CheckCircle2,
+  Cpu,
+  Database,
   Info,
   Loader2,
+  ShieldCheck,
   X,
   XCircle,
 } from "lucide-react";
@@ -63,6 +67,47 @@ export function PageHeader({
       </div>
       {actions && <div className="actions">{actions}</div>}
     </header>
+  );
+}
+
+export function HeroMeta() {
+  return (
+    <div className="hero-meta">
+      <span className="hero-meta-item">
+        <ShieldCheck size={13} /> <strong>Source preserved</strong> in src/
+      </span>
+      <span className="hero-meta-item">
+        <Cpu size={13} /> <strong>Python 2.7</strong> isolated runtime
+      </span>
+      <span className="hero-meta-item">
+        <Activity size={13} /> <strong>SSE</strong> live progress
+      </span>
+      <span className="hero-meta-item">
+        <Database size={13} /> <strong>SQLite</strong> experiment history
+      </span>
+    </div>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  actions,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  description?: ReactNode;
+  actions?: ReactNode;
+}) {
+  return (
+    <section className="hero">
+      <div className="eyebrow">{eyebrow}</div>
+      <h1 className="hero-title">{title}</h1>
+      {description && <p className="hero-copy">{description}</p>}
+      {actions && <div className="hero-actions">{actions}</div>}
+      <HeroMeta />
+    </section>
   );
 }
 

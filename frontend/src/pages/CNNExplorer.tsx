@@ -29,7 +29,7 @@ import {
   Loading,
   MetricCard,
   Notice,
-  PageHeader,
+  PageHero,
   StatusBadge,
   Tabs,
 } from "../components/ui";
@@ -307,9 +307,13 @@ export function CnnExplorerPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHero
         eyebrow="CNN Explorer"
-        title="Follow an image through the Theano graph"
+        title={
+          <>
+            Follow an image through the <span className="gradient">Theano graph</span>
+          </>
+        }
         description="Convolution, pooling, fully-connected and softmax tensors are extracted from the original network3 graph after loading a trained artifact. No layer is reimplemented in the browser."
         actions={
           <Link to="/playground?preset=cnn-basic" className="btn btn-primary">

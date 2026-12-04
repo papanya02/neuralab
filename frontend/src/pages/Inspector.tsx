@@ -35,7 +35,7 @@ import {
   Loading,
   MetricCard,
   Notice,
-  PageHeader,
+  PageHero,
   StatusBadge,
   Tabs,
 } from "../components/ui";
@@ -316,9 +316,13 @@ export function InspectorPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHero
         eyebrow="Weights & Biases"
-        title="Inspect the real parameters"
+        title={
+          <>
+            Inspect the <span className="gradient">real parameters</span>
+          </>
+        }
         description="Heatmaps, histograms, activations and gradients are read from saved artifacts and evaluated by the original implementation. No parameter value is generated for display."
         actions={
           <>

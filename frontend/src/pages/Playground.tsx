@@ -30,7 +30,7 @@ import {
   Loading,
   Notice,
   NumberField,
-  PageHeader,
+  PageHero,
   SelectField,
   Toggle,
 } from "../components/ui";
@@ -194,9 +194,13 @@ export function PlaygroundPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHero
         eyebrow="Experiment playground"
-        title="Configure, validate and run"
+        title={
+          <>
+            Configure, validate and <span className="gradient">run</span>
+          </>
+        }
         description="Every run executes the original Python implementation. The playground only builds configuration and orchestrates the Legacy worker."
         actions={
           <>
