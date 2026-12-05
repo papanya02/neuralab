@@ -2,7 +2,7 @@
 
 # NEURALAB
 
-**A hands-on laboratory for neural networks.**
+**a hands-on laboratory for neural networks.**
 
 Configure a network, train it on 70,000 handwritten digits, watch every epoch,
 then open the weights, gradients and feature maps behind a prediction.
