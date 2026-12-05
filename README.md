@@ -246,46 +246,6 @@ by your runs on your machine.
 | **Pooling** | Shrinking a feature map while keeping its strongest responses. |
 | **Softmax** | Turns ten raw scores into ten probabilities that sum to 1. |
 
-## How it works
-
-```
-+--------------------------------------------------------------+
-|  React frontend (Vite + TypeScript)                          |
-|  Overview - Playground - Training - CNN Explorer - ...       |
-+-----------------------------+--------------------------------+
-                              | HTTP / JSON / Server-Sent Events
-+-----------------------------v--------------------------------+
-|  FastAPI backend (Python 3.12)                               |
-|  validation - job supervisor - SQLite - JSON artifacts       |
-+-----------------------------+--------------------------------+
-                              | JSON lines over stdin/stdout
-+-----------------------------v--------------------------------+
-|  Python 2.7 worker (2.7.18)                                  |
-|  imports the UNMODIFIED src/ modules                         |
-+--------------------------------------------------------------+
-```
-
-* **The React UI never does the maths.** It sends a configuration, renders what
-  the backend returns, and streams events from the live run.
-* **The FastAPI backend validates configurations** against the capabilities of
-  the chosen original module, then starts one Python 2.7 worker per training
-  run. A separate persistent worker handles inspection requests.
-* **The worker imports `src/network.py`, `src/network2.py` or
-  `src/network3.py` directly.** Training calls the original `SGD` loop;
-  predictions, gradients, activations and CNN tensors come from the original
-  classes.
-* **History is persisted in SQLite** (runs, metric rows, events, saved
-  architectures). Trained models are stored as JSON artifacts and registered in
-  the model library.
-* **Data lives outside the install directory.** In the packaged app everything
-  writable goes to `%LOCALAPPDATA%\NeuralLab`; when running from source it goes
-  to `.neuralab/`. The `src/` directory is treated as read-only and is never
-  edited.
-
-The Python 2.7 boundary is deliberate. The original repository is Python
-2.6/2.7 code and `network3.py` needs Theano 0.6/0.7. Running it natively is the
-only way to guarantee that the algorithms really are the book's algorithms.
-
 ## Download and install
 
 Ready-to-run Windows builds are published on the
