@@ -143,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
             host="127.0.0.1",
             port=port,
             log_level="warning",
+            log_config=None,
             access_log=False,
         )
         server = uvicorn.Server(config)

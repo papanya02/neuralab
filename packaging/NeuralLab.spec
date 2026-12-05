@@ -4,6 +4,8 @@
 Run from the repository root:
     pyinstaller --noconfirm --clean packaging/NeuralLab.spec
 """
+import sys
+import sysconfig
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
@@ -81,6 +83,34 @@ a = Analysis(
     excludes=["tkinter", "matplotlib", "pytest"],
     noarchive=False,
 )
+
+# PyInstaller reclassifies the bundled Python 2.7 tree as binaries and hoists
+# their DLL dependencies to the bundle root. Those copies (notably sqlite3.dll)
+# can shadow the host Python 3 DLLs and break the backend at startup. The
+# Python 2.7 worker runs as a subprocess from its own directory, so it keeps its
+# copies under python27/. Remove only the hoisted root-level duplicates.
+a.binaries = [
+    item
+    for item in a.binaries
+    if not ("\\python27\\" in item[1] and "\\" not in item[0])
+]
+
+# Ensure the bundle root keeps the host's real sqlite3.dll for Python 3.
+# sysconfig inside a venv points at the venv, so use the base interpreter.
+host_sqlite3 = next(
+    (
+        candidate
+        for candidate in (
+            Path(sys.base_prefix) / "DLLs" / "sqlite3.dll",
+            Path(sysconfig.get_paths()["platstdlib"]) / "sqlite3.dll",
+        )
+        if candidate.exists()
+    ),
+    None,
+)
+if host_sqlite3 is not None:
+    a.binaries = [item for item in a.binaries if item[0].lower() != "sqlite3.dll"]
+    a.binaries.append(("sqlite3.dll", str(host_sqlite3), "BINARY"))
 
 pyz = PYZ(a.pure)
 
