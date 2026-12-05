@@ -70,6 +70,12 @@ The original source files are the computational source of truth:
 * **Experiments** — archive, export, compare and clone configurations.
 * **Settings** — runtime diagnostics, provenance and known limitations.
 
+## Download
+
+Ready-to-run Windows builds are available from
+[Releases](https://github.com/papanya02/neuralab/releases): the installer
+(`NeuralLab-Setup.exe`) or the portable ZIP (`NeuralLab-win64.zip`).
+
 ## Requirements
 
 * Windows with PowerShell (the validated environment).
@@ -128,16 +134,6 @@ For a full training + inspection workflow against a temporary data directory:
 * [`docs/LEGACY_INTEGRATION_MAP.md`](docs/LEGACY_INTEGRATION_MAP.md)
 * [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)
 * [`docs/IMPLEMENTATION_ROADMAP.md`](docs/IMPLEMENTATION_ROADMAP.md)
-* [`docs/DESKTOP_BUILD.md`](docs/DESKTOP_BUILD.md)
-
-## Desktop build
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/build-desktop.ps1 -Zip
-```
-
-Produces `dist\NeuralLab\NeuralLab.exe` and `dist\NeuralLab-win64.zip`. See
-[`docs/DESKTOP_BUILD.md`](docs/DESKTOP_BUILD.md) for details.
 
 ## Important limitations
 
